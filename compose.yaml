@@ -1,0 +1,9 @@
+services:
+  app:
+    build: 
+      context: .
+      dockerfile: 'docker/php/Dockerfile'
+  nginx:
+    image: nginx:alpine
+  postgres:
+    image: postgres:17
