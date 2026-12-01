@@ -3,7 +3,19 @@ services:
     build: 
       context: .
       dockerfile: 'docker/php/Dockerfile'
+    volumes:
+      - .:/var/www/html
+
   nginx:
     image: nginx:alpine
+    volumes:
+      - .:/var/www/html
+    ports:
+      - '8080:80'
+
   postgres:
     image: postgres:17
+    environment:
+      POSTGRES_DB: book_store
+      POSTGRES_USER: laravel
+      POSTGRES_PASSWORD:
