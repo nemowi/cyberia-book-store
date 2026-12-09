@@ -70,6 +70,11 @@ final class AuthService
         return $user;
     }
 
+    public function logout(User $user): void 
+    {
+        $user->currentAccessToken()->delete();
+    }
+
     private function throwInvalidCode(): never
     {
         throw ValidationException::withMessages([

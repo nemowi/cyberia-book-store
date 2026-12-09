@@ -11,3 +11,6 @@ Route::get('/user', function (Request $request) {
 Route::post('/v1/auth/send-code', [AuthController::class, 'store']);
 
 Route::post('/v1/auth/verify-code', [AuthController::class, 'show']);
+
+Route::delete('/v1/auth/logout', [AuthController::class, 'destroy'])
+    ->middleware('auth:sanctum');
