@@ -5,16 +5,17 @@ namespace App\Http\Controllers;
 use App\Http\Requests\SendCodeRequest;
 use App\Http\Requests\VerifyCodeRequest;
 use App\Http\Resources\Auth\AuthTokenResource;
+use App\Http\Resources\MessageResource;
 use App\Services\AuthService;
 use Illuminate\Http\JsonResponse;
 
 class AuthController extends Controller
 {
-    public function store(SendCodeRequest $request, AuthService $authService): JsonResponse
+    public function store(SendCodeRequest $request, AuthService $authService): MessageResource
     {
         $authService->sendCode($request->validated()['contact']);
 
-        return response()->json([
+        return MessageResource::make([
             'message' => 'Код отправлен',
         ]);
     }
