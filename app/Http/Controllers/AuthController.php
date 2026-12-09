@@ -13,6 +13,11 @@ use Illuminate\Http\JsonResponse;
 
 class AuthController extends Controller
 {
+    /**
+     * Send code
+     * 
+     * Sending an authorization/registration code
+     */
     public function store(SendCodeRequest $request, AuthService $authService): MessageResource
     {
         $authService->sendCode($request->validated()['contact']);
@@ -22,6 +27,11 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * Verify code
+     * 
+     * Code verification and subsequent authorization/registration using the correct code
+     */
     public function show(VerifyCodeRequest $request, AuthService $authService): AuthTokenResource
     {
         $data = $request->validated();
@@ -34,6 +44,11 @@ class AuthController extends Controller
         ]);
     }
 
+    /**
+     * Logout
+     * 
+     * Exit in accaunt
+     */
     public function destroy(Request $request, AuthService $authService): MessageResource
     {
         $user = $request->user();

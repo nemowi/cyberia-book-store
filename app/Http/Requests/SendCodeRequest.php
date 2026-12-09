@@ -24,6 +24,12 @@ class SendCodeRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /**
+             * email address or phone number
+             * 
+             * @var string
+             * @example test@example.com
+             */
             'contact' => [
                 'required',
                 Rule::anyOf([
