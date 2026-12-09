@@ -24,6 +24,12 @@ class VerifyCodeRequest extends FormRequest
     public function rules(): array
     {
         return [
+            /**
+             * email address or phone number
+             * 
+             * @var string
+             * @example test@example.com
+             */
             'contact' => [
                 'required',
                 Rule::anyOf([
@@ -31,6 +37,14 @@ class VerifyCodeRequest extends FormRequest
                     'regex:/^\+7\d{10}$/',
                 ]),
             ],
+            /**
+             * code, sent to the user.
+             * 
+             * lenght: 4
+             * 
+             * @var string
+             * @example 1234
+             */
             'code' => ['required', 'size:4', 'string'],
         ];
     }
