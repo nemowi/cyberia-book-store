@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -13,4 +14,10 @@ Route::post('/v1/auth/send-code', [AuthController::class, 'store']);
 Route::post('/v1/auth/verify-code', [AuthController::class, 'show']);
 
 Route::delete('/v1/auth/logout', [AuthController::class, 'destroy'])
+    ->middleware('auth:sanctum');
+
+Route::get('/v1/profile', [ProfileController::class, 'show'])
+    ->middleware('auth:sanctum');
+
+Route::put('v1/profile', [ProfileController::class, 'update'])
     ->middleware('auth:sanctum');
