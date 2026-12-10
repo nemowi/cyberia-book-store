@@ -9,11 +9,21 @@ use App\Services\ProfileService;
 
 class ProfileController extends Controller
 {
+    /**
+     * Get profile
+     * 
+     * Get profile info
+     */
     public function show(Request $request): UserResource  
     {
         return UserResource::make($request->user());
     }
 
+    /**
+     * Update Profile
+     * 
+     * Update profile info
+     */
     public function update(UpdateProfileRequest $request, ProfileService $profileService): UserResource
     {
         $data = $request->validated();
