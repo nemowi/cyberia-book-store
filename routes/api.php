@@ -18,3 +18,6 @@ Route::delete('/v1/auth/logout', [AuthController::class, 'destroy'])
 
 Route::get('/v1/profile', [ProfileController::class, 'show'])
     ->middleware('auth:sanctum');
+
+Route::put('v1/profile', [ProfileController::class, 'update'])
+    ->middleware('auth:sanctum');
