@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Catalog\GenreController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -21,3 +22,5 @@ Route::get('/v1/profile', [ProfileController::class, 'show'])
 
 Route::put('v1/profile', [ProfileController::class, 'update'])
     ->middleware('auth:sanctum');
+
+Route::get('/v1/genres', [GenreController::class, 'index']);
