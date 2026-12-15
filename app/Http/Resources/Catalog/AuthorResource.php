@@ -4,6 +4,7 @@ namespace App\Http\Resources\Catalog;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use App\Http\Resources\Catalog\BookResource;
 
 /**
  * @mixin \App\Models\Author
@@ -23,8 +24,12 @@ class AuthorResource extends JsonResource
             'first_name' => $this->first_name,
             'last_name' => $this->last_name,
             'middle_name' => $this->middle_name,
-            'books_count' => $this->books_count,
-            'last_year_book' => $this->books_max_year,
+            'biography' => $this->biography,
+            'books_count' => $this->whenHas('books_count'),
+            'last_year_book' => $this->whenHas('books_max_year'),
+            'books' => BookResource::collection(
+                $this->whenLoaded('books')
+            ),
         ];
     }
 }

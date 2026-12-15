@@ -15,4 +15,12 @@ final readonly class AuthorRepository
             ->withMax('books', 'year')
             ->paginate(15);
     }
+
+    public function getAuthor(int $author): Author
+    {
+        return Author::query()
+            ->with('books')
+            ->where('id', $author)
+            ->firstOrFail();
+    }
 }

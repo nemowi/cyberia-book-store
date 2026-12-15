@@ -27,3 +27,5 @@ Route::put('v1/profile', [ProfileController::class, 'update'])
 Route::get('/v1/genres', [GenreController::class, 'index']);
 
 Route::get('/v1/authors', [AuthorController::class, 'index']);
+
+Route::get('/v1/authors/{author}', [AuthorController::class, 'show']);

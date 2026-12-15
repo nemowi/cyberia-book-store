@@ -14,4 +14,10 @@ class AuthorController extends Controller
         $authors = $authorRepository->getAll();
         return AuthorResource::collection($authors);
     }
+
+    public function show(int $author, AuthorRepository $authorRepository)
+    {
+        $authorInfo = $authorRepository->getAuthor($author);
+        return AuthorResource::make($authorInfo);
+    }
 }
