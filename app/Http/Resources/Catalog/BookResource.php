@@ -23,8 +23,8 @@ class BookResource extends JsonResource
             'title' => $this->title,
             'description' => $this->description,
             'year' => $this->year,
-            'price' => $this->year,
-            'old_price' => $this->year,
+            'price' => $this->price,
+            'old_price' => $this->old_price,
         ];
     }
 }
