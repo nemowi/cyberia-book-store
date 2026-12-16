@@ -1,9 +1,8 @@
 <?php
+
 namespace App\Repositories\Catalog;
 
 use App\Models\Author;
-use Illuminate\Database\Eloquent\Collection;
-
 use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 final readonly class AuthorRepository

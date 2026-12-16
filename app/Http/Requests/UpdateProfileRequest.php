@@ -28,16 +28,16 @@ class UpdateProfileRequest extends FormRequest
             'last_name' => ['required', 'string', 'max:100', 'min:3'],
 
             'phone_number' => [
-                'required_without:email', 
-                'regex:/^\+7\d{10}$/', 
-                'string', 
+                'required_without:email',
+                'regex:/^\+7\d{10}$/',
+                'string',
                 'nullable',
                 Rule::unique('users', 'phone_number')->ignore($this->user()),
             ],
-            
+
             'email' => [
-                'required_without:phone_number', 
-                'email', 
+                'required_without:phone_number',
+                'email',
                 'nullable',
                 Rule::unique('users', 'email')->ignore($this->user()),
             ],

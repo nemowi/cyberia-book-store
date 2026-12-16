@@ -2,13 +2,13 @@
 
 namespace App\Http\Resources\Catalog;
 
+use App\Models\Book;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Book
+ * @mixin Book
  */
-
 class BookResource extends JsonResource
 {
     /**
@@ -25,6 +25,12 @@ class BookResource extends JsonResource
             'year' => $this->year,
             'price' => $this->price,
             'old_price' => $this->old_price,
+            'author' => AuthorResource::make(
+                $this->whenLoaded('author')
+            ),
+            'genres' => GenreResource::collection(
+                $this->whenLoaded('genres')
+            ),
         ];
     }
 }

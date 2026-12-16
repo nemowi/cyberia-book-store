@@ -2,13 +2,13 @@
 
 namespace App\Http\Resources\Catalog;
 
+use App\Models\Genre;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
 /**
- * @mixin \App\Models\Genre
+ * @mixin Genre
  */
-
 class GenreResource extends JsonResource
 {
     /**

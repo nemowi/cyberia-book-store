@@ -2,14 +2,13 @@
 
 namespace App\Http\Resources\Catalog;
 
+use App\Models\Author;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
-use App\Http\Resources\Catalog\BookResource;
 
 /**
- * @mixin \App\Models\Author
+ * @mixin Author
  */
-
 class AuthorResource extends JsonResource
 {
     /**

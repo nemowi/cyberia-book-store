@@ -26,8 +26,9 @@ class SendCodeRequest extends FormRequest
         return [
             /**
              * email address or phone number
-             * 
+             *
              * @var string
+             *
              * @example test@example.com
              */
             'contact' => [
