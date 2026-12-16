@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Database\Eloquent\Attributes\Scope;
 
 #[Fillable(['author_id', 'title', 'description', 'year', 'price', 'old_price'])]
 class Book extends Model
@@ -33,5 +35,15 @@ class Book extends Model
             'price' => MoneyCast::class,
             'old_price' => MoneyCast::class,
         ];
+    }
+
+    #[Scope]
+    protected function sortBy(Builder $query, ?string $sort): void
+    {
+        $sort = $sort ?? '-created_at';
+        $sortMethod = str_starts_with($sort, '-') ? 'desc' : 'asc';
+        $column = ltrim($sort, '-');
+
+        query()->orderby($column, $sortMethod);
     }
 }

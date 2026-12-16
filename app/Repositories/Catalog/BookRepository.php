@@ -7,9 +7,11 @@ use Illuminate\Contracts\Pagination\LengthAwarePaginator;
 
 final readonly class BookRepository
 {
-    public function getAll(): LengthAwarePaginator
+    public function getAll(?string $sort): LengthAwarePaginator
     {
+
         return Book::query()
+            ->sortBy($sort)
             ->paginate(15);
     }
 
