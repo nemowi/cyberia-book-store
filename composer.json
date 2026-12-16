@@ -73,7 +73,7 @@
             "./vendor/bin/pint"
         ],
         "phpstan": [
-            "./vendor/bin/phpstan analyse --level=2"
+            "./vendor/bin/phpstan analyse --level=2 app"
         ]
     },
     "extra": {

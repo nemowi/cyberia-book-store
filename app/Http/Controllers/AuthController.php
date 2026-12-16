@@ -7,15 +7,14 @@ use App\Http\Requests\VerifyCodeRequest;
 use App\Http\Resources\Auth\AuthTokenResource;
 use App\Http\Resources\MessageResource;
 use App\Models\User;
-use Illuminate\Http\Request;
 use App\Services\AuthService;
-use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class AuthController extends Controller
 {
     /**
      * Send code
-     * 
+     *
      * Sending an authorization/registration code
      */
     public function store(SendCodeRequest $request, AuthService $authService): MessageResource
@@ -29,7 +28,7 @@ class AuthController extends Controller
 
     /**
      * Verify code
-     * 
+     *
      * Code verification and subsequent authorization/registration using the correct code
      */
     public function show(VerifyCodeRequest $request, AuthService $authService): AuthTokenResource
@@ -46,7 +45,7 @@ class AuthController extends Controller
 
     /**
      * Logout
-     * 
+     *
      * Exit in accaunt
      */
     public function destroy(Request $request, AuthService $authService): MessageResource

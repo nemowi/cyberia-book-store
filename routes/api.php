@@ -1,6 +1,9 @@
 <?php
 
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Catalog\AuthorController;
+use App\Http\Controllers\Catalog\BookController;
+use App\Http\Controllers\Catalog\GenreController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
@@ -21,3 +24,13 @@ Route::get('/v1/profile', [ProfileController::class, 'show'])
 
 Route::put('v1/profile', [ProfileController::class, 'update'])
     ->middleware('auth:sanctum');
+
+Route::get('/v1/genres', [GenreController::class, 'index']);
+
+Route::get('/v1/authors', [AuthorController::class, 'index']);
+
+Route::get('/v1/authors/{author}', [AuthorController::class, 'show']);
+
+Route::get('/v1/books', [BookController::class, 'index']);
+
+Route::get('/v1/books/{book}', [BookController::class, 'show']);

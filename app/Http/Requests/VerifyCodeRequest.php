@@ -26,8 +26,9 @@ class VerifyCodeRequest extends FormRequest
         return [
             /**
              * email address or phone number
-             * 
+             *
              * @var string
+             *
              * @example test@example.com
              */
             'contact' => [
@@ -39,10 +40,11 @@ class VerifyCodeRequest extends FormRequest
             ],
             /**
              * code, sent to the user.
-             * 
+             *
              * lenght: 4
-             * 
+             *
              * @var string
+             *
              * @example 1234
              */
             'code' => ['required', 'size:4', 'string'],
