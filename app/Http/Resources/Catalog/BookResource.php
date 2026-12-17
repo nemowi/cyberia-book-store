@@ -31,6 +31,7 @@ class BookResource extends JsonResource
             'genres' => GenreResource::collection(
                 $this->whenLoaded('genres')
             ),
+            'is_favorite' => (bool) ($this->is_favorite ?? false),
         ];
     }
 }

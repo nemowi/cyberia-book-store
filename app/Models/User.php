@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
+use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 
 #[Fillable(['email', 'phone_number', 'first_name', 'last_name'])]
 class User extends Authenticatable
@@ -21,4 +22,10 @@ class User extends Authenticatable
      *
      * @return array<string, string>
      */
+
+    public function favoriteBooks(): BelongsToMany
+    {
+        return $this->belongsToMany(Book::class, 'favorites')
+        ->withTimestamps();
+    }
 }
