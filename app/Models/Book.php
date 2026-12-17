@@ -28,6 +28,12 @@ class Book extends Model
         return $this->belongsToMany(Genre::class);
     }
 
+    public function favorited(): BelongsToMany
+    {
+        return $this->belongsToMany(User::class, 'favorites')
+            ->withTimestamps();
+    }
+
     protected function casts(): array
     {
         return [

@@ -19,6 +19,7 @@ final class FavoriteService
     public function getFavorites(User $user)
     {
         return $user->favoriteBooks()
+            ->withExists(['favorited as is_favorite' => fn ($query) => $query->where('users.id', $user->id)])
             ->orderByPivot('created_at', 'desc')
             ->paginate(15);
     }
