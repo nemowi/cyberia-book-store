@@ -22,5 +22,10 @@ final class FavoriteService
             ->orderByPivot('created_at', 'desc')
             ->paginate(15);
     }
+
+    public function clearFavorites(User $user)
+    {
+        $user->favoriteBooks()->detach();
+    }
 }
 

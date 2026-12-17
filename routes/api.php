@@ -6,6 +6,7 @@ use App\Http\Controllers\Catalog\BookController;
 use App\Http\Controllers\Catalog\GenreController;
 use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Favorites\FavoriteController;
+use App\Http\Controllers\Favorites\FavoriteCollectionController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -43,4 +44,7 @@ Route::delete('/v1/favorites/{book}', [FavoriteController::class, 'destroy'])
     ->middleware('auth:sanctum');
 
 Route::get('/v1/favorites', [FavoriteController::class, 'index'])
+    ->middleware('auth:sanctum');
+
+Route::delete('/v1/favorites', [FavoriteCollectionController::class, 'destroy'])
     ->middleware('auth:sanctum');
