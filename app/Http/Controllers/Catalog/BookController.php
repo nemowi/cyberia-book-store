@@ -5,12 +5,17 @@ namespace App\Http\Controllers\Catalog;
 use App\Http\Controllers\Controller;
 use App\Http\Resources\Catalog\BookResource;
 use App\Repositories\Catalog\BookRepository;
+use App\Http\Requests\Catalog\GetBooksRequest;
 
 class BookController extends Controller
 {
-    public function index(BookRepository $bookRepository)
+    public function index(BookRepository $bookRepository, GetBooksRequest $getBooksRequest)
     {
-        $books = $bookRepository->getAll();
+        $sort = $getBooksRequest->validated('sort');
+        $filters = $getBooksRequest->validated();
+        unset($filters['sort']);
+
+        $books = $bookRepository->getAll($sort, $filters);
 
         return BookResource::collection($books);
     }

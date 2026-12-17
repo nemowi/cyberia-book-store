@@ -24,4 +24,9 @@ final class MoneyCast implements CastsAttributes
 
         return (int) round((float) $value * 100);
     }
+
+    public static function toCents(float $price): int 
+    {
+        return (int) round($price * 100);
+    }
 }
