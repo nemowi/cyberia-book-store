@@ -7,6 +7,8 @@ use App\Services\Favorites\FavoriteService;
 use App\Models\Book;
 use Illuminate\Http\Request;
 use App\Http\Resources\MessageResource;
+use App\Http\Resources\Catalog\BookResource;
+use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 
 class FavoriteController extends Controller
 {
@@ -28,6 +30,14 @@ class FavoriteController extends Controller
         return MessageResource::make([
             'message' => 'Книга удалена из избранного'
         ]);
+    }
+
+    public function index(Request $request, FavoriteService $favoriteService): AnonymousResourceCollection 
+    {
+        $user = $request->user();
+        $favoriteList = $favoriteService->getFavorites($user);
+
+        return BookResource::collection($favoriteList);
     }
 
 }

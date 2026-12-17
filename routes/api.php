@@ -41,3 +41,6 @@ Route::post('/v1/favorites/{book}', [FavoriteController::class, 'store'])
 
 Route::delete('/v1/favorites/{book}', [FavoriteController::class, 'destroy'])
     ->middleware('auth:sanctum');
+
+Route::get('/v1/favorites', [FavoriteController::class, 'index'])
+    ->middleware('auth:sanctum');

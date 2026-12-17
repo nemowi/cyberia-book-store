@@ -15,5 +15,12 @@ final class FavoriteService
     {
         $user->favoriteBooks()->detach([$book->id]);
     }
+
+    public function getFavorites(User $user)
+    {
+        return $user->favoriteBooks()
+            ->orderByPivot('created_at', 'desc')
+            ->paginate(15);
+    }
 }
 
