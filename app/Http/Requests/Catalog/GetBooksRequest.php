@@ -35,7 +35,35 @@ class GetBooksRequest extends FormRequest
                     'year',
                     '-year',
                 ]),
-            ]
+            ],
+            'author_id' => [
+                'sometimes',
+                'integer',
+                'exists:authors,id',
+            ],
+            'genre_id' => [
+                'sometimes',
+                'integer',
+                'exists:genres,id',
+            ],
+            'year_from' => [
+                'sometimes',
+                'integer',
+            ],
+            'year_to' => [
+                'sometimes',
+                'integer',
+            ],
+            'price_from' => [
+                'sometimes',
+                'numeric',
+                'min:0',
+            ],
+            'price_to' => [
+                'sometimes',
+                'numeric',
+                'min:0',
+            ],
         ];
     }
 }

@@ -12,8 +12,10 @@ class BookController extends Controller
     public function index(BookRepository $bookRepository, GetBooksRequest $getBooksRequest)
     {
         $sort = $getBooksRequest->validated('sort');
+        $filters = $getBooksRequest->validated();
+        unset($filters['sort']);
 
-        $books = $bookRepository->getAll($sort);
+        $books = $bookRepository->getAll($sort, $filters);
 
         return BookResource::collection($books);
     }

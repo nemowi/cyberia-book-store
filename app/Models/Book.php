@@ -44,6 +44,46 @@ class Book extends Model
         $sortMethod = str_starts_with($sort, '-') ? 'desc' : 'asc';
         $column = ltrim($sort, '-');
 
-        query()->orderby($column, $sortMethod);
+        $query->orderby($column, $sortMethod);
+    }
+
+    #[Scope]
+    protected function ofAuthor(Builder $query, ?int $authorId): void
+    {
+        $query->where('author_id', $authorId);
+    }
+
+    #[Scope]
+    protected function ofGenre(Builder $query, int $genreId): void
+    {
+        $query->whereHas('genres', function (Builder $query) use ($genreId) {
+            $query->where('genres.id', $genreId);
+        });
+    }
+
+    #[Scope]
+    protected function ofYearFrom(Builder $query, int $yearFrom): void
+    {
+        $query->where('year', '>=', $yearFrom);
+    }
+
+    #[Scope]
+    protected function ofYearTo(Builder $query, int $yearTo): void
+    {
+        $query->where('year', '<=', $yearTo);
+    }
+
+    #[Scope]
+    protected function ofPriceFrom(Builder $query, float $priceFrom): void 
+    {
+        $priceFromDb = MoneyCast::toCents($priceFrom);
+        $query->where('price', '>=', $priceFromDb);
+    }
+
+    #[Scope]
+    protected function ofPriceTo(Builder $query, float $priceTo): void 
+    {
+        $priceFromDb = MoneyCast::toCents($priceTo);
+        $query->where('price', '<=', $priceFromDb);
     }
 }
