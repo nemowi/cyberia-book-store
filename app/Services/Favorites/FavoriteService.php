@@ -10,5 +10,10 @@ final class FavoriteService
     {
         $user->favoriteBooks()->syncWithoutDetaching([$book->id]);
     }
+
+    public function delFavorite(Book $book, User $user)
+    {
+        $user->favoriteBooks()->detach([$book->id]);
+    }
 }
 

@@ -15,8 +15,19 @@ class FavoriteController extends Controller
         $user = $request->user();
         $favoriteService->addFavorite($book, $user);
 
-        return MessageResource::make(
-            ['message' => 'Книга добавлена в избранное']
-        );
+        return MessageResource::make([
+            'message' => 'Книга добавлена в избранное'
+        ]);
     }
+
+    public function destroy(Book $book, Request $request, FavoriteService $favoriteService): MessageResource
+    {
+        $user = $request->user();
+        $favoriteService->delFavorite($book, $user);
+
+        return MessageResource::make([
+            'message' => 'Книга удалена из избранного'
+        ]);
+    }
+
 }
