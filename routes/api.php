@@ -5,6 +5,7 @@ use App\Http\Controllers\Catalog\AuthorController;
 use App\Http\Controllers\Catalog\BookController;
 use App\Http\Controllers\Catalog\GenreController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\Favorites\FavoriteController;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
@@ -34,3 +35,6 @@ Route::get('/v1/authors/{author}', [AuthorController::class, 'show']);
 Route::get('/v1/books', [BookController::class, 'index']);
 
 Route::get('/v1/books/{book}', [BookController::class, 'show']);
+
+Route::post('/v1/favorites/{book}', [FavoriteController::class, 'store'])
+    ->middleware('auth:sanctum');
