@@ -25,4 +25,14 @@ class AuthorFactory extends Factory
             'biography' => fake()->realText(500),
         ];
     }
+
+    public function configure(): static 
+    {
+        return $this->afterCreating(function(Author $author) {
+            $images = [database_path('seeders/images/author-1.png'), database_path('seeders/images/author-2.png')];
+            $author->addMedia(fake()->randomElement($images))
+                ->preservingOriginal()
+                ->toMediaCollection('avatar');
+        }); 
+    }
 }

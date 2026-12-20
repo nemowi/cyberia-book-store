@@ -11,12 +11,15 @@ use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Attributes\Scope;
+use Spatie\MediaLibrary\HasMedia;
+use Spatie\MediaLibrary\InteractsWithMedia;
 
 #[Fillable(['author_id', 'title', 'description', 'year', 'price', 'old_price'])]
-class Book extends Model
+class Book extends Model implements HasMedia
 {
     /** @use HasFactory<BookFactory> */
     use HasFactory;
+    use InteractsWithMedia;
 
     public function author(): BelongsTo
     {
@@ -91,5 +94,10 @@ class Book extends Model
     {
         $priceFromDb = MoneyCast::toCents($priceTo);
         $query->where('price', '<=', $priceFromDb);
+    }
+
+    public function registerMediaCollections(): void 
+    {
+        $this->addMediaCollection('covers');
     }
 }
