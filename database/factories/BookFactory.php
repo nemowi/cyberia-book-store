@@ -29,4 +29,14 @@ class BookFactory extends Factory
             'old_price' => fake()->boolean(30) ? $price + 200 : null,
         ];
     }
+
+    public function configure():static 
+    {
+        return $this->afterCreating(function(Book $book){
+            $images = [database_path('seeders/images/book-1.jpg'), database_path('seeders/images/book-2.jpg')];
+            $book->addMedia(fake()->randomElement($images))
+                ->preservingOriginal()
+                ->toMediaCollection('covers');
+        });
+    }
 }
