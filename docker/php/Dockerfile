@@ -15,7 +15,8 @@ RUN docker-php-ext-configure gd --with-freetype --with-jpeg \
         pdo_pgsql \
         gd \
         intl \
-        zip
+        zip \
+        exif
 
 COPY --from=composer:2 /usr/bin/composer /usr/bin/composer
 
