@@ -29,6 +29,7 @@ class AuthorResource extends JsonResource
             'books' => BookResource::collection(
                 $this->whenLoaded('books')
             ),
+            'media' => $this->getFirstMediaUrl('avatar'),
         ];
     }
 }

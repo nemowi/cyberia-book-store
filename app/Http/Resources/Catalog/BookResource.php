@@ -32,6 +32,7 @@ class BookResource extends JsonResource
                 $this->whenLoaded('genres')
             ),
             'is_favorite' => (bool) ($this->is_favorite ?? false),
+            'media' => $this->getMedia('covers')->map(fn ($media) => $media->getUrl()),
         ];
     }
 }
